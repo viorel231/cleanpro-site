@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CleanPro — Уборка и помощь по дому 24/7</title>
+  <meta name="description" content="Профессиональная уборка и мелкий ремонт в Кишинёве. Генеральная уборка, поддерживающая уборка, сборка мебели, сантехника — быстро и качественно."/>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #1a1a1a;
+      --light-blue: #E6F0FA;
+      --blue: #4dabf7;
+      --blue-dark: #228be6;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header {
+      background: var(--light-blue);
+      padding: 1rem 5%;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--blue-dark);
+    }
+    .working-hours {
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--blue-dark);
+      text-align: center;
+    }
+    .lang-switch {
+      display: flex;
+      gap: 0.8rem;
+      font-size: 0.95rem;
+    }
+    .lang-switch a {
+      padding: 0.4rem 0.9rem;
+      border-radius: 6px;
+    }
+    .lang-switch a.active,
+    .lang-switch a:hover {
+      background: white;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    }
+    nav {
+      margin: 1.2rem 0;
+      text-align: center;
+    }
+    nav a {
+      margin: 0 1.1rem;
+      font-weight: 500;
+      color: #444;
+    }
+    nav a:hover { color: var(--blue-dark); }
+
+    .hero {
+      background: linear-gradient(to bottom, var(--light-blue) 0%, white 70%);
+      text-align: center;
+      padding: 5rem 5% 4rem;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: var(--blue-dark);
+    }
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 720px;
+      margin: 0 auto 2rem;
+      color: #555;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--blue);
+      color: white;
+      padding: 0.85rem 1.7rem;
+      border-radius: 8px;
+      font-weight: 600;
+      margin: 0.5rem;
+    }
+    .btn:hover { background: var(--blue-dark); }
+
+    section {
+      padding: 4rem 5%;
+    }
+    h2 {
+      text-align: center;
+      font-size: 2.1rem;
+      margin-bottom: 2.5rem;
+      color: var(--blue-dark);
+    }
+
+    .services-grid, .prices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.8rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .card {
+      background: white;
+      border: 1px solid #eee;
+      border-radius: 12px;
+      padding: 1.8rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.08);
+    }
+    .card h3 {
+      color: var(--blue-dark);
+      margin-bottom: 1rem;
+    }
+    .card ul {
+      list-style: disc;
+      padding-left: 1.4rem;
+    }
+    .price {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--blue);
+      margin: 0.5rem 0;
+    }
+
+    .reviews {
+      background: var(--light-blue);
+      text-align: center;
+    }
+    .review {
+      max-width: 620px;
+      margin: 0 auto 2.5rem;
+      font-style: italic;
+      color: #444;
+    }
+    .author {
+      margin-top: 1rem;
+      font-weight: 600;
+      color: var(--blue-dark);
+    }
+
+    .contacts {
+      text-align: center;
+    }
+    .social {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.5rem 2.5rem;
+      margin: 2rem 0 2.5rem;
+      font-size: 1.4rem;
+      line-height: 1.4;
+    }
+    .social a {
+      white-space: nowrap;
+    }
+    .social a:hover { color: var(--blue-dark); }
+
+    footer {
+      background: #f8f9fa;
+      text-align: center;
+      padding: 2rem;
+      color: #666;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 2rem; }
+      .hero p { font-size: 1.1rem; }
+      nav a { margin: 0 0.7rem; font-size: 0.95rem; }
+      .social { font-size: 1.3rem; gap: 1.2rem 2rem; }
+      .header-inner { flex-direction: column; align-items: flex-start; gap: 0.8rem; }
+      .working-hours { text-align: left; font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header-inner">
+      <div class="logo">CleanPro</div>
+      <div class="working-hours" data-ru="Работаем 24/7 — звоните или пишите в любое время" data-ro="Lucrăm non-stop — sunați sau scrieți oricând">Работаем 24/7 — звоните или пишите в любое время</div>
+      <div class="lang-switch">
+        <a href="#" class="lang ru active" data-lang="ru">Русский</a>
+        <a href="#" class="lang ro" data-lang="ro">Română</a>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#home" data-ru="Главная" data-ro="Acasă">Главная</a>
+      <a href="#services" data-ru="Услуги" data-ro="Servicii">Услуги</a>
+      <a href="#prices" data-ru="Цены" data-ro="Prețuri">Цены</a>
+      <a href="#reviews" data-ru="Отзывы" data-ro="Recenzii">Отзывы</a>
+      <a href="#contacts" data-ru="Контакты" data-ro="Contacte">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<section id="home" class="hero">
+  <div class="container">
+    <h1 data-ru="Чистота и порядок — наша работа" data-ro="Curățenie și ordine — meseria noastră">Чистота и порядок — наша работа</h1>
+    <p data-ru="Генеральная уборка, поддерживающая уборка, уборка после ремонта, мелкий ремонт, сборка мебели — работаем 24/7 по Кишинёву и пригороду." data-ro="Curățenie generală, de întreținere, după mutare/reparație, reparații minore, asamblare mobilă — lucrăm non-stop în Chișinău și suburbii.">Генеральная уборка, поддерживающая уборка, уборка после ремонта, мелкий ремонт, сборка мебели — работаем 24/7 по Кишинёву и пригороду.</p>
+    <div>
+      <a href="https://t.me/ваш_ник" class="btn" target="_blank">Написать в Telegram</a>
+      <a href="https://wa.me/373XXXXXXXXX" class="btn" target="_blank">WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="container">
+    <h2 data-ru="Услуги" data-ro="Servicii">Услуги</h2>
+    <div class="services-grid">
+      <div class="card">
+        <h3 data-ru="Клининг" data-ro="Curățenie profesională">Клининг</h3>
+        <ul>
+          <li data-ru="Генеральная уборка" data-ro="Curățenie generală">Генеральная уборка</li>
+          <li data-ru="Поддерживающая уборка" data-ro="Curățenie de întreținere">Поддерживающая уборка</li>
+          <li data-ru="Уборка после переезда / ремонта" data-ro="Curățenie după mutare / reparație">Уборка после переезда / ремонта</li>
+          <li data-ru="Уборка ванной и санузла" data-ro="Curățarea băii și toaletei">Уборка ванной и санузла</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 data-ru="Муж на час" data-ro="Meseriaș la domiciliu">Муж на час</h3>
+        <ul>
+          <li data-ru="Мелкий ремонт по дому" data-ro="Reparații minore în casă">Мелкий ремонт по дому</li>
+          <li data-ru="Сантехнические работы" data-ro="Lucrări sanitare">Сантехнические работы</li>
+          <li data-ru="Электромонтажные работы" data-ro="Lucrări electrice">Электромонтажные работы</li>
+          <li data-ru="Сборка мебели" data-ro="Asamblare mobilă">Сборка мебели</li>
+          <li data-ru="Установка бытовой техники" data-ro="Instalare electrocasnice">Установка бытовой техники</li>
+          <li data-ru="Монтаж полок, карнизов, телевизоров" data-ro="Montaj rafturi, cornișe, televizoare">Монтаж полок, карнизов, телевизоров</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="prices" style="background:#f9fbff;">
+  <div class="container">
+    <h2 data-ru="Цены" data-ro="Prețuri">Цены</h2>
+    <div class="prices-grid">
+      <div class="card">
+        <h3 data-ru="Клининг" data-ro="Curățenie">Клининг</h3>
+        <p><span class="price">700–900 MDL</span> — <span data-ru="Генеральная уборка" data-ro="Curățenie generală">Генеральная уборка</span></p>
+        <p><span class="price">550 MDL</span> — <span data-ru="Поддерживающая уборка" data-ro="Curățenie de întreținere">Поддерживающая уборка</span></p>
+        <p><span class="price">700 MDL</span> — <span data-ru="Уборка после переезда" data-ro="Curățenie după mutare">Уборка после переезда</span></p>
+        <p><span class="price">650 MDL</span> — <span data-ru="Уборка ванной и санузла" data-ro="Curățarea băii și toaletei">Уборка ванной и санузла</span></p>
+      </div>
+      <div class="card">
+        <h3 data-ru="Муж на час" data-ro="Meseriaș la domiciliu">Муж на час</h3>
+        <p><span class="price">300 MDL</span> — <span data-ru="Мелкий ремонт по дому" data-ro="Reparații minore în casă">Мелкий ремонт по дому</span></p>
+        <p><span class="price">150–400 MDL</span> — <span data-ru="Сантехнические работы" data-ro="Lucrări sanitare">Сантехнические работы</span></p>
+        <p><span class="price">300 MDL</span> — <span data-ru="Электромонтажные работы" data-ro="Lucrări electrice">Электромонтажные работы</span></p>
+        <p><span class="price">300–600 MDL</span> — <span data-ru="Сборка мебели" data-ro="Asamblare mobilă">Сборка мебели</span></p>
+        <p><span class="price">270 MDL</span> — <span data-ru="Установка бытовой техники" data-ro="Instalare electrocasnice">Установка бытовой техники</span></p>
+        <p><span class="price">250 MDL</span> — <span data-ru="Монтаж полок, карнизов, ТВ" data-ro="Montaj rafturi, cornișe, TV">Монтаж полок, карнизов, ТВ</span></p>
+      </div>
+    </div>
+    <p style="text-align:center; margin-top:2.5rem; color:#555;" data-ru="Точная стоимость после осмотра / замера" data-ro="Preț exact după evaluare / măsurătoare">Точная стоимость после осмотра / замера</p>
+  </div>
+</section>
+
+<section id="reviews" class="reviews">
+  <div class="container">
+    <h2 data-ru="Отзывы" data-ro="Recenzii">Отзывы</h2>
+    <div class="review">
+      <p data-ru="«Очень довольна! Убрали квартиру после ремонта за один день — всё идеально чисто. Спасибо!»" data-ro="«Foarte mulțumită! Au făcut curățenie generală după reparație într-o singură zi — totul impecabil. Mulțumesc!»">«Очень довольна! Убрали квартиру после ремонта за один день — всё идеально чисто. Спасибо!»</p>
+      <div class="author" data-ru="Анна, Ботаника" data-ro="Anna, Botanica">Анна, Ботаника</div>
+    </div>
+    <div class="review">
+      <p data-ru="«Собрали кухню за 4 часа, повесили карнизы, подключили стиралку. Всё чётко и без лишних вопросов.»" data-ro="«Au asamblat bucătăria în 4 ore, au montat cornișe, au conectat mașina de spălat. Totul rapid și fără complicații.»">«Собрали кухню за 4 часа, повесили карнизы, подключили стиралку. Всё чётко и без лишних вопросов.»</p>
+      <div class="author" data-ru="Дмитрий, Центр" data-ro="Dmitri, Centru">Дмитрий, Центр</div>
+    </div>
+  </div>
+</section>
+
+<section id="contacts" class="contacts">
+  <div class="container">
+    <h2 data-ru="Связаться с нами" data-ro="Contactați-ne">Связаться с нами</h2>
+    <p data-ru="Работаем 24/7 — звоните или пишите в любое время" data-ro="Lucrăm non-stop — sunați sau scrieți oricând">Работаем 24/7 — звоните или пишите в любое время</p>
+
+    <div class="social">
+      <a href="https://t.me/ваш_ник" target="_blank" title="Telegram">Telegram</a>
+      <a href="https://wa.me/373XXXXXXXXX" target="_blank" title="WhatsApp">WhatsApp</a>
+      <a href="https://instagram.com/cleanpro.md" target="_blank" title="Instagram">Instagram</a>
+    </div>
+
+    <p data-ru="Замеры и консультация — бесплатно" data-ro="Măsurători și consultație — gratuit">Замеры и консультация — бесплатно</p>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    © 2026 CleanPro — Уборка и помощь по дому в Кишинёве<br>
+    <a href="https://t.me/ваш_ник">Telegram</a> • <a href="https://wa.me/373XXXXXXXXX">WhatsApp</a> • <a href="https://instagram.com/cleanpro.md">Instagram</a>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll('.lang-switch a').forEach(el => {
+    el.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelectorAll('.lang').forEach(a => a.classList.remove('active'));
+      el.classList.add('active');
+
+      const lang = el.dataset.lang;
+      document.documentElement.lang = lang === 'ru' ? 'ru' : 'ro';
+
+      document.querySelectorAll('[data-ru]').forEach(node => {
+        if (node.dataset[lang]) node.textContent = node.dataset[lang];
+      });
+    });
+  });
+</script>
+</body>
+</html>
